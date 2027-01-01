@@ -1,0 +1,55 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: notices
+    label: "নোটিশ"
+    folder: "content/notices"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "শিরোনাম", name: "title", widget: "string" }
+      - { label: "তারিখ", name: "date", widget: "datetime" }
+      - { label: "বিবরণ", name: "body", widget: "markdown" }
+
+  - name: events
+    label: "ইভেন্ট"
+    folder: "content/events"
+    create: true
+    fields:
+      - { label: "ইভেন্টের নাম", name: "title", widget: "string" }
+      - { label: "তারিখ", name: "date", widget: "string" }
+      - { label: "স্থান", name: "location", widget: "string" }
+      - { label: "বিবরণ", name: "description", widget: "text" }
+
+  - name: teachers
+    label: "শিক্ষকগণ"
+    folder: "content/teachers"
+    create: true
+    fields:
+      - { label: "নাম", name: "name", widget: "string" }
+      - { label: "পদবি", name: "designation", widget: "string" }
+      - { label: "ছবি", name: "image", widget: "image" }
+
+  - name: gallery
+    label: "গ্যালারি"
+    folder: "content/gallery"
+    create: true
+    fields:
+      - { label: "ছবির শিরোনাম", name: "title", widget: "string" }
+      - { label: "ছবি", name: "image", widget: "image" }
+
+  - name: settings
+    label: "সাধারণ সেটিংস"
+    files:
+      - file: "content/settings/general.json"
+        label: "ওয়েবসাইট তথ্য"
+        name: "general"
+        fields:
+          - { label: "প্রতিষ্ঠানের নাম", name: "site_name", widget: "string" }
+          - { label: "ঠিকানা", name: "address", widget: "text" }
+          - { label: "ফোন নম্বর", name: "phone", widget: "string" }
